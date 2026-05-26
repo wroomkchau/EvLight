@@ -10,7 +10,7 @@ MODEL_SANING_INTERVAL: 5
 MIX_PRECISION: true
 IS_VIDEO: true  # Video model testing, process frame by frame and track RNN state
 RESUME:
-  PATH: "/path/to/your/model.pth.tar"  # Set model path
+  PATH: "/archive/hot1/palina_kazlova/checkpoints/sde_in_vid_model_best.pth.tar"  # Set model path
   TYPE:
   SET_EPOCH: false
 SEED: 23334
@@ -35,7 +35,7 @@ METRICS:
     input_is_linear: false
 DATASET:
   NAME: get_eglol_withNE_dataset_vid
-  root: "/path/to/your/dataset/"
+  root: "/archive/hot1/palina_kazlova/datasets/SDE/indoor/"
   voxel_grid_channel: 32
   img_height: 260
   img_width: 346
@@ -57,6 +57,8 @@ MODEL:
     use_rnn: true  # Keep RNN structure to load video-trained model
 
 VISUALIZATION:
-  folder: ./epoch-best
+  folder: "/archive/hot1/palina_kazlova/datasets/SDE/indoor/epoch-best-test"
   tag: vid_test
   intermediate_visualization: false
+
+VISUALIZE: true

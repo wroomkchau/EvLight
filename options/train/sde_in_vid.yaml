@@ -4,13 +4,13 @@ LOG_INTERVAL: 20
 TRAIN_BATCH_SIZE: 2
 VAL_BATCH_SIZE: 1
 START_EPOCH: 0
-END_EPOCH: 60
+END_EPOCH: 15
 VAL_INTERVAL: 1
 MODEL_SANING_INTERVAL: 5
 MIX_PRECISION: true
 IS_VIDEO: true  # Video dataset flag
 RESUME:
-  PATH: "/path/to/sde_in_image_model.pth.tar"  # Set to image-trained model path, e.g.: "/path/to/sde_in_image_model.pth.tar"
+  PATH: ""
   TYPE:
   SET_EPOCH: false
 SEED: 23334
@@ -42,7 +42,7 @@ METRICS:
     input_is_linear: false
 DATASET:
   NAME: get_eglol_withNE_dataset_vid  # Use video dataset
-  root: "/path/to/your/dataset/"  # Set dataset path
+  root: "/share/home/u23034/data/palina_kazlova/datasets/SDE/indoor"  # Set dataset path
   voxel_grid_channel: 32
   img_height: 260
   img_width: 346
@@ -64,6 +64,8 @@ MODEL:
     use_rnn: true  # Enable RNN for video processing
 
 VISUALIZATION:
-  folder: ./epoch-best
+  folder: "/share/home/u23034/data/palina_kazlova/datasets/SDE/indoor/epoch-best-train"
   tag: vid_train
   intermediate_visualization: false
+
+VISUALIZE: false
